@@ -13,12 +13,46 @@ nsmb2.cia
 
 For help dumping a CIA from your own game, see the [3DS Hacks Guide: Dumping a Game Cartridge](https://3ds.hacks.guide/dumping-titles-and-game-cartridges.html#dumping-a-game-cartridge).
 
+# Required Tools
+This repository does not redistribute the tools used to extract and rebuild Nintendo 3DS files. You must download them separately from their original projects.
+
+Download the macOS releases of `ctrtool` and `makerom` from:
+- [makerom_015_ctrtool v0.15](https://github.com/profi200/Project_CTR/releases/download/0.15/makerom_015_ctrtool.zip)
+
+Download the macOS release of `3dstool` from:
+- [3dstool v1.2.6](https://github.com/dnasdw/3dstool/releases/download/v1.2.6/3dstool_macos_x86_64.tar.gz)
+
+Extract the downloaded archives and place the following files in the root directory of this project:
+```text
+ctrtool
+makerom
+3dstool
+ext_key.txt
+ignore_3dstool.txt
+```
+
+The `ext_key.txt` and `ignore_3dstool.txt` files are included with `3dstool`.
+Keep them alongside the `3dstool` executable.
+
+Your project directory should look like this:
+```text
+.
+├── Makefile
+├── README.md
+├── nsmb2.cia
+├── ctrtool
+├── makerom
+├── 3dstool
+├── ext_key.txt
+└── ignore_3dstool.txt
+```
+
 You will also need `make`, which is available through the macOS Command Line Tools:
 ```sh
 xcode-select --install
 ```
 
-Before using the template for the first time, make the included tools executable:
+Before using the template for the first time, make the downloaded tools executable:
 ```sh
 chmod +x ctrtool 3dstool makerom
 ```
@@ -62,4 +96,4 @@ This project would not be possible without the following tools:
 - `makerom`
 - `3dstool`
 
-This repository does not claim ownership of these tools. Its purpose is only to provide a simpler macOS-oriented workflow that automates and streamlines interacting with them.
+This repository does not claim ownership of these tools. It simply automates their command-line workflows to make NSMB2 ROM hacking more convinient on macOS.
