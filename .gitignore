@@ -1,4 +1,5 @@
 nsmb2.cia
-romfs/
-exefs/
 .DS_Store
+3dstool
+ctrtool
+makerom
