@@ -38,11 +38,9 @@ BUILD_DIR := build
 
 NCCH_HEADER := $(BUILD_DIR)/ncch-header.bin
 ORIGINAL_EXEFS := $(BUILD_DIR)/original-exefs.bin
-EXEFS_HEADER := $(BUILD_DIR)/exefs-header.bin
 
 
 BUILT_ROMFS := $(BUILD_DIR)/romfs.bin
-BUILT_EXEFS := $(BUILD_DIR)/exefs.bin
 BUILT_CXI := $(BUILD_DIR)/nsmb2-modified.cxi
 
 OUTPUT_CIA := nsmb2-modified.cia
@@ -52,7 +50,7 @@ OUTPUT_CIA := nsmb2-modified.cia
 # ---------------------------------------------------------------------
 
 .DEFAULT_GOAL := help
-.PHONY: dump headers romfs exefs cxi rebuild
+.PHONY: dump headers romfs cxi rebuild
 .PHONY: clean-dump clean-build clean
 
 # extract the original cia
@@ -66,8 +64,6 @@ headers: $(DUMP_STAMP) $(DSTOOL) $(BUILD_DIR)
 		--header $(NCCH_HEADER) \
 		--exefs $(ORIGINAL_EXEFS)
 
-	$(DSTOOL) -xvtf exefs $(ORIGINAL_EXEFS) \
-		--header $(EXEFS_HEADER)
 
 # pack the modified romfs dir
 romfs: $(DUMP_STAMP) $(DSTOOL) $(BUILD_DIR)
@@ -78,18 +74,8 @@ romfs: $(DUMP_STAMP) $(DSTOOL) $(BUILD_DIR)
 	$(DSTOOL) -cvtf romfs $(BUILT_ROMFS) \
 		--romfs-dir romfs
 
-# pack the modified exefs dir
-exefs: headers
-	@echo "==> Rebuilding ExeFS..."
-	
-	rm -f $(BUILT_EXEFS)
-
-	$(DSTOOL) -cvtf exefs $(BUILT_EXEFS) \
-		--header $(EXEFS_HEADER) \
-		--exefs-dir exefs
-
-# combine rebuilt RomFS and ExeFS into CXI
-cxi: romfs exefs
+# combine rebuilt RomFS with original ExeFS
+cxi: romfs headers
 	@echo "==> Rebuilding CXI..."
 
 	rm -f $(BUILT_CXI)
@@ -97,7 +83,7 @@ cxi: romfs exefs
 	$(DSTOOL) -cvtf cxi $(BUILT_CXI) \
 		--header $(NCCH_HEADER) \
 		--exh exheader.bin \
-		--exefs $(BUILT_EXEFS) \
+		--exefs $(ORIGINAL_EXEFS) \
 		--romfs $(BUILT_ROMFS) \
 		--not-encrypt
 
