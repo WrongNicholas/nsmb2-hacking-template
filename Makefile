@@ -170,7 +170,6 @@ help:
 	@echo "These run individual steps and can be useful for troubleshooting:"
 	@echo
 	@echo "  $(YELLOW)make romfs$(RESET)        - rebuild the RomFS"
-	@echo "  $(BLUE)make exefs$(RESET)        - rebuild the ExeFS"
 	@echo "  $(GREEN)make cxi$(RESET)          - rebuild the CXI"
 	@echo "  $(CYAN)make headers$(RESET)      - extract headers needed for rebuilding"
 	@echo
