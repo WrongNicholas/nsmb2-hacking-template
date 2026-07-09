@@ -52,10 +52,30 @@ You will also need `make`, which is available through the macOS Command Line Too
 xcode-select --install
 ```
 
-Before using the template for the first time, make the downloaded tools executable:
+# Allowing the Tools to Run on macOS
+Because `ctrtool`, `3dstool`, and `makerom` are unsigned command-line tools downloaded from the internet, macOS may block them the first time they are opened.
+
+Before running any Makefile cmmands, make the tools executable:
 ```sh
 chmod +x ctrtool 3dstool makerom
 ```
+Then try running each tool individually:
+```sh
+./ctrtool
+./3dstool
+./makerom
+```
+
+macOS may display a warning saying that one of more of the tools could not be opened or could not be verified.
+
+After attempting to run a blocked tool, open **System Settings -> Privacy & Security**.
+
+Scroll down to the Security section and select **Open Anyway** for the blocked tool.
+Confirm that you want to oepn it, then run the tool again fro the terminal.
+
+You may need to repeat this process separately for `ctrtool`, `3dstool`, and `makerom`.
+
+Once all three tools can be run individually, you can proceed. Only approve binaries downloaded from the official Project_CTR and 3dstool release pages.
 
 # Workflow
 Extract the original game files:
