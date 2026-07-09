@@ -55,7 +55,7 @@ xcode-select --install
 # Allowing the Tools to Run on macOS
 Because `ctrtool`, `3dstool`, and `makerom` are unsigned command-line tools downloaded from the internet, macOS may block them the first time they are opened.
 
-Before running any Makefile cmmands, make the tools executable:
+Before running any Makefile commands, make the tools executable:
 ```sh
 chmod +x ctrtool 3dstool makerom
 ```
@@ -66,12 +66,12 @@ Then try running each tool individually:
 ./makerom
 ```
 
-macOS may display a warning saying that one of more of the tools could not be opened or could not be verified.
+macOS may display a warning saying that one or more of the tools could not be opened or could not be verified.
 
 After attempting to run a blocked tool, open **System Settings -> Privacy & Security**.
 
 Scroll down to the Security section and select **Open Anyway** for the blocked tool.
-Confirm that you want to oepn it, then run the tool again fro the terminal.
+Confirm that you want to open it, then run the tool again from the terminal.
 
 You may need to repeat this process separately for `ctrtool`, `3dstool`, and `makerom`.
 
@@ -116,4 +116,4 @@ This project would not be possible without the following tools:
 - `makerom`
 - `3dstool`
 
-This repository does not claim ownership of these tools. It simply automates their command-line workflows to make NSMB2 ROM hacking more convinient on macOS.
+This repository does not claim ownership of these tools. It simply automates their command-line workflows to make NSMB2 ROM hacking more convenient on macOS.
